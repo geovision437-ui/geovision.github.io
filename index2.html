@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoVision Consulting | Remote Sensing & Climate Solutions</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #0a3d62; color: white; text-align: center; padding: 60px 20px; }
+    header h1 { margin: 0; font-size: 2.5em; }
+    header p { font-size: 1.2em; }
+    section { padding: 40px 20px; max-width: 900px; margin: auto; }
+    h2 { color: #0a3d62; }
+    .services, .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: #f4f4f4; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .contact-form { background: #f4f4f4; padding: 20px; border-radius: 8px; }
+    footer { background: #0a3d62; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    a { color: #0a3d62; text-decoration: none; }
+
+    /* Contact form styling */
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+    .form-button {
+      background: #0a3d62;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.3s;
+    }
+    .form-button:hover { background: #062c44; }
+    #formMessage {
+      display: none;
+      margin-top: 10px;
+      transition: opacity 0.5s;
+      font-size: 1em;
+    }
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      30% { transform: translateY(-10px); }
+      50% { transform: translateY(0); }
+      70% { transform: translateY(-5px); }
+      100% { transform: translateY(0); }
+    }
+    .bounce { animation: bounce 0.6s ease; }
+    @media (max-width: 600px) {
+      .form-input { padding: 14px; font-size: 1.1em; }
+      .form-button { padding: 14px 28px; font-size: 1.1em; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header>
+    <h1>GeoVision Consulting</h1>
+    <p>Remote Sensing • GIS • Climate & Environmental Solutions</p>
+  </header>
+
+  <!-- About -->
+  <section>
+    <h2>About Us</h2>
+    <p>GeoVision Consulting provides innovative geospatial and environmental solutions using remote sensing, GIS, and climate analytics. 
+       Our mission is to help organizations make informed decisions on wildfire management, snow hydrology, water resources, and 
+       climate resilience through cutting-edge research and data-driven insights.</p>
+  </section>
+
+  <!-- Services -->
+  <section>
+    <h2>Our Services</h2>
+    <div class="services">
+      <div class="card">
+        <h3>Wildfire & Fire Ecology</h3>
+        <p>Modeling, prediction, and simulation of wildfire behavior and post-fire impacts.</p>
+      </div>
+      <div class="card">
+        <h3>Snow & Water Resources</h3>
+        <p>Snowpack monitoring, snow water equivalent estimation, and watershed hydrology.</p>
+      </div>
+      <div class="card">
+        <h3>GIS & Remote Sensing</h3>
+        <p>Spatial data analysis, land cover change, urban heat island, and ecosystem monitoring.</p>
+      </div>
+      <div class="card">
+        <h3>Climate Data Analysis</h3>
+        <p>Handling big climate datasets, anomaly detection, and geospatial machine learning.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section>
+    <h2>Projects & Case Studies</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>Wildfire Prediction</h3>
+        <p>Developed machine learning models to predict burned area in the Sierra Nevada region.</p>
+      </div>
+      <div class="card">
+        <h3>Snow Hydrology</h3>
+        <p>Assessed wildfire impacts on snowpack phenology and water availability.</p>
+      </div>
+      <div class="card">
+        <h3>Groundwater Storage</h3>
+        <p>Modeled groundwater storage dynamics in African regions using satellite data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section>
+    <h2>Contact Us</h2>
+    <div class="contact-form" id="contactFormWrapper">
+      <form id="contactForm" action="https://formspree.io/f/mayplkzz" method="POST">
+        <label>Your Name:</label><br>
+        <input type="text" name="name" required class="form-input"><br>
+        <label>Email:</label><br>
+        <input type="email" name="email" required class="form-input"><br>
+        <label>Message:</label><br>
+        <textarea name="message" required class="form-input"></textarea><br>
+        <button type="submit" id="submitBtn" class="form-button">Send</button>
+      </form>
+      <p id="formMessage"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 GeoVision Consulting | Remote Sensing & Climate Solutions</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    const fields = form.querySelectorAll('.form-input');
+    const formWrapper = document.getElementById('contactFormWrapper');
+
+    form.addEventListener('submit', async function(event) {
+      event.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      fields.forEach(field => field.style.borderColor = '#ccc');
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          formMessage.style.color = 'green';
+          formMessage.textContent = 'Thank you! Your message has been sent.';
+          formMessage.style.display = 'block';
+          formMessage.style.opacity = 1;
+          form.reset();
+          fields.forEach(field => field.style.borderColor = 'green');
+
+          // Bounce animation
+          formWrapper.classList.add('bounce');
+          setTimeout(() => formWrapper.classList.remove('bounce'), 600);
+
+        } else {
+          throw new Error('Network response was not ok.');
+        }
+      } catch (error) {
+        formMessage.style.color = 'red';
+        formMessage.textContent = 'Oops! Something went wrong. Please try again.';
+        formMessage.style.display = 'block';
+        formMessage.style.opacity = 1;
+        fields.forEach(field => field.style.borderColor = 'red');
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send';
+
+      setTimeout(() => {
+        formMessage.style.opacity = 0;
+        setTimeout(() => formMessage.style.display = 'none', 500);
+        setTimeout(() => fields.forEach(field => field.style.borderColor = '#ccc'), 500);
+      }, 5000);
+    });
+  </script>
+
+</body>
+</html>
